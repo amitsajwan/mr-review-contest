@@ -1,0 +1,14 @@
+User Story: Fix SQL Injection Vulnerability in User Service
+
+As a security engineer,
+I want to fix the SQL injection vulnerability in the user service,
+So that our API is protected from malicious queries.
+
+Acceptance Criteria:
+1. All SQL queries must use parameterized statements
+2. No string concatenation in SQL queries
+3. Add method to fetch user by email using safe queries
+4. Existing functionality must not break
+
+Priority: High
+Story Points: 3

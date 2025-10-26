@@ -1,0 +1,16 @@
+diff --git a/api/user_service.py b/api/user_service.py
+index 1234567..abcdefg 100644
+--- a/api/user_service.py
++++ b/api/user_service.py
+@@ -10,7 +10,10 @@ class UserService:
+         self.db = database
+     
+     def get_user(self, user_id: int):
+-        return self.db.query(f"SELECT * FROM users WHERE id = {user_id}")
++        # Fixed SQL injection vulnerability
++        query = "SELECT * FROM users WHERE id = ?"
++        return self.db.query(query, (user_id,))
+     
++    def get_user_by_email(self, email: str):
++        query = "SELECT * FROM users WHERE email = ?"
++        return self.db.query(query, (email,))
